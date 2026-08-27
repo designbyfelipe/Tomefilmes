@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Viewframe from '../components/Viewframe.astro';
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base title="Tomé Filmes — Direção, Roteiro e Produção">
@@ -12,8 +13,8 @@ import Viewframe from '../components/Viewframe.astro';
     <p class="hero__question">&ldquo;Todo filme nasce de uma pergunta.&rdquo;</p>
     <p class="hero__meta">Direção · Roteiro · Produção</p>
     <div class="hero__ctas">
-      <a href="/trabalhos/" class="btn btn--fill">Ver trabalhos</a>
-      <a href="/sobre/" class="btn btn--ghost">Conhecer a Tomé</a>
+      <a href={`${base}trabalhos/`} class="btn btn--fill">Ver trabalhos</a>
+      <a href={`${base}sobre/`} class="btn btn--ghost">Conhecer a Tomé</a>
     </div>
     <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
   </header>
@@ -50,23 +51,23 @@ import Viewframe from '../components/Viewframe.astro';
       <div class="trabalhos-list">
         <div class="work reveal">
           <span class="work__index">01</span>
-          <span class="work__title"><a href="/trabalhos/sou-quem-quero/">Sou Quem Quero</a></span>
+          <span class="work__title"><a href={`${base}trabalhos/sou-quem-quero/`}>Sou Quem Quero</a></span>
           <span class="work__meta">2020 · Curta-metragem</span>
         </div>
         <div class="work reveal">
           <span class="work__index">02</span>
-          <span class="work__title"><a href="/trabalhos/expurgo/">Expurgo</a> <span class="work__tag">Biorki</span></span>
+          <span class="work__title"><a href={`${base}trabalhos/expurgo/`}>Expurgo</a> <span class="work__tag">Biorki</span></span>
           <span class="work__meta">2020 · Videoclipe / filme</span>
         </div>
         <div class="work work--dev reveal">
           <span class="work__index">03</span>
-          <span class="work__title"><a href="/trabalhos/em-potencial/">Em Potencial</a></span>
+          <span class="work__title"><a href={`${base}trabalhos/em-potencial/`}>Em Potencial</a></span>
           <span class="work__meta">Em desenvolvimento · Longa-metragem</span>
         </div>
       </div>
 
       <div class="trabalhos__cta reveal">
-        <a href="/trabalhos/" class="btn btn--ghost">Ver trabalhos</a>
+        <a href={`${base}trabalhos/`} class="btn btn--ghost">Ver trabalhos</a>
       </div>
     </div>
   </section>
@@ -82,7 +83,7 @@ import Viewframe from '../components/Viewframe.astro';
         <p>O roteiro estabelece uma possibilidade.</p>
         <p>A realização coloca essa possibilidade em contato com pessoas, espaços, corpos, câmera, tempo e acaso.</p>
         <p>Por isso, roteiro, preparação, produção, filmagem e pós-produção fazem parte de um mesmo processo.</p>
-        <a href="/metodo/" class="btn btn--ghost">Conhecer o método</a>
+        <a href={`${base}metodo/`} class="btn btn--ghost">Conhecer o método</a>
       </div>
     </div>
   </section>
@@ -98,7 +99,7 @@ import Viewframe from '../components/Viewframe.astro';
       <div class="sobre__body reveal reveal-delay-1">
         <p>Angelo começou pelo roteiro, mas sempre buscou a direção. Sua trajetória passa por produção audiovisual, cinema independente, pós-produção, estudos de cinema e realização.</p>
         <p>Hoje, sua prática reúne cinema, pesquisa, produção e teologia.</p>
-        <a href="/sobre/" class="btn btn--ghost">Conhecer Angelo</a>
+        <a href={`${base}sobre/`} class="btn btn--ghost">Conhecer Angelo</a>
       </div>
     </div>
   </section>
