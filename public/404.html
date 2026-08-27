@@ -1,0 +1,60 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0c0a" />
+  <title>404 — Tomé Filmes</title>
+  <style>
+    :root {
+      --bg: #0d0c0a;
+      --fg: #ede8de;
+      --fg-dim: #8d887c;
+      --fg-faint: #5c584f;
+      --line: rgba(237,232,222,0.10);
+      --line-strong: rgba(237,232,222,0.22);
+      --accent: #a9835a;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Space Mono', 'SF Mono', monospace;
+      --gutter: clamp(20px, 5vw, 64px);
+      --wide: min(92vw, 1240px);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      background: var(--bg); color: var(--fg); font-family: var(--sans);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: var(--gutter);
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: var(--wide); margin-inline: auto; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--fg-dim);
+    }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 10vw, 120px); margin-top: 14px; }
+    p { color: var(--fg-dim); margin-top: 20px; font-size: 16px; }
+    .btn {
+      display: inline-block; margin-top: 40px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 14px 28px; border: 1px solid var(--line-strong);
+      transition: border-color 350ms var(--ease), color 350ms var(--ease);
+    }
+    .btn:hover, .btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">404</span>
+    <h1>Página não encontrada</h1>
+    <p>O que você procura não existe aqui.</p>
+    <a href="/" class="btn">Voltar para a Home</a>
+  </div>
+</body>
+</html>

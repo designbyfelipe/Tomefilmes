@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const trabalhos = await getCollection('trabalhos');
+  return trabalhos.map(trabalho => ({
+    params: { slug: trabalho.slug },
+    props: { trabalho },
+  }));
+}
+
+const { trabalho } = Astro.props;
+const { Content } = await render(trabalho);
+
+const pageTitle = `${trabalho.data.title} — Tomé Filmes`;
+---
+
+<Base title={pageTitle}>
+  <article class="project-page">
+    <div class="wrap">
+      <div class="project__header reveal">
+        <span class="eyebrow">{trabalho.data.type}</span>
+        <h1>{trabalho.data.title}</h1>
+        <div class="project__meta">
+          {trabalho.data.year && <span>{trabalho.data.year}</span>}
+          {trabalho.data.artist && <span>Artista: {trabalho.data.artist}</span>}
+          <span class="project__status">{trabalho.data.status === 'em_desenvolvimento' ? 'Em desenvolvimento' : 'Realizado'}</span>
+        </div>
+      </div>
+
+      <div class="project__body reveal reveal-delay-1">
+        <p class="project__description">{trabalho.data.description}</p>
+      </div>
+
+      <div class="project__nav reveal reveal-delay-2">
+        <a href="/trabalhos/" class="btn btn--ghost">Voltar para Trabalhos</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .project-page {
+    padding-top: clamp(120px, 18vw, 200px);
+    padding-bottom: clamp(72px, 14vw, 168px);
+  }
+  .project__header h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px); margin-top: 14px;
+  }
+  .project__meta {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .project__status {
+    color: var(--accent);
+  }
+  .project__body {
+    margin-top: clamp(40px, 6vw, 64px);
+  }
+  .project__description {
+    font-size: 17px; color: var(--fg-dim); line-height: 1.9; max-width: 52ch;
+  }
+  .project__nav {
+    margin-top: clamp(48px, 7vw, 80px);
+    padding-top: clamp(24px, 3vw, 32px);
+    border-top: 1px solid var(--line);
+  }
+</style>

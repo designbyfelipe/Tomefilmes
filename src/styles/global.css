@@ -1,0 +1,115 @@
+/* ============================================================
+   TOMÉ FILMES — DESIGN TOKENS
+   ============================================================ */
+:root {
+  --bg: #0d0c0a;
+  --bg-raised: #141210;
+  --fg: #ede8de;
+  --fg-dim: #8d887c;
+  --fg-faint: #5c584f;
+  --line: rgba(237, 232, 222, 0.10);
+  --line-strong: rgba(237, 232, 222, 0.22);
+  --accent: #a9835a;
+  --accent-dim: #6f5a3e;
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Space Mono', 'SF Mono', monospace;
+
+  --wide: min(92vw, 1240px);
+  --gutter: clamp(20px, 5vw, 64px);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: var(--bg); scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--accent-dim); color: var(--fg); }
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: var(--wide);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+section {
+  padding-block: clamp(72px, 14vw, 168px);
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+
+/* ---- buttons ---- */
+.btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid var(--line-strong);
+  transition: border-color 350ms var(--ease), color 350ms var(--ease), background 350ms var(--ease);
+  white-space: nowrap;
+  display: inline-block;
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn--fill {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.btn--fill:hover,
+.btn--fill:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ---- reveal on scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1.is-visible { transition-delay: 80ms; }
+.reveal-delay-2.is-visible { transition-delay: 160ms; }
+.reveal-delay-3.is-visible { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

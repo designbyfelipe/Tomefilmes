@@ -1,0 +1,21 @@
+---
+---
+<div class="hero__frame" aria-hidden="true"><i></i></div>
+
+<style>
+  .hero__frame {
+    position: absolute;
+    top: clamp(72px, 12vh, 120px); bottom: clamp(72px, 12vh, 120px);
+    left: var(--gutter); right: var(--gutter);
+    pointer-events: none;
+  }
+  .hero__frame::before, .hero__frame::after,
+  .hero__frame i::before, .hero__frame i::after {
+    content: ''; position: absolute; width: 22px; height: 22px;
+    border-color: var(--line-strong); border-style: solid; border-width: 0;
+  }
+  .hero__frame::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  .hero__frame::after { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  .hero__frame i::before { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  .hero__frame i::after { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+</style>
