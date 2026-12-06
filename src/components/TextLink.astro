@@ -1,0 +1,54 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  tone?: 'dark' | 'light' | 'muted';
+}
+
+const { href, label, tone = 'dark' } = Astro.props;
+---
+
+<a class:list={['text-link', `text-link--${tone}`]} href={href}>
+  <span>{label}</span>
+  <span class="arrow" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding-block: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .arrow {
+    display: inline-block;
+    color: var(--brass-ink);
+    font-size: 17px;
+    line-height: 1;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .text-link:hover .arrow,
+  .text-link:focus-visible .arrow {
+    transform: translateX(5px);
+  }
+
+  .text-link--light {
+    color: var(--white);
+  }
+
+  .text-link--light .arrow,
+  .text-link--muted .arrow {
+    color: var(--brass);
+  }
+
+  .text-link--muted {
+    color: #aaa9a2;
+  }
+</style>

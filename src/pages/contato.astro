@@ -1,18 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionMarker from '../components/SectionMarker.astro';
 ---
 
-<Base title="Contato — Tomé Filmes">
-  <section class="contato-page">
-    <div class="wrap reveal">
-      <span class="eyebrow">Contato</span>
-      <h1>Tem um projeto?</h1>
-      <p class="contato__sub">Roteiro, direção, produção ou desenvolvimento.</p>
-      <div class="contato__links">
-        <a href="mailto:tome.filme@gmail.com" class="contato__email">tome.filme@gmail.com</a>
-        <div class="contato__meta">
-          <a href="https://instagram.com/tomefilmes" target="_blank" rel="noopener noreferrer">@tomefilmes</a>
-          <span>São Paulo · Brasil</span>
+<Base
+  title="Contato — Tomé Filmes"
+  description="Entre em contato com a Tomé Filmes para conversar sobre desenvolvimento, roteiro, direção, produção e parcerias cinematográficas."
+>
+  <section class="contact-page" aria-labelledby="contact-title">
+    <div class="wrap">
+      <SectionMarker index="01" label="Contato" />
+
+      <div class="contact-grid">
+        <h1 id="contact-title">Tem um <br />projeto?</h1>
+
+        <div class="contact-detail">
+          <p class="contact-intro">
+            A Tomé está aberta a conversas sobre desenvolvimento, roteiro, direção, produção e
+            parcerias cinematográficas.
+          </p>
+
+          <div class="contact-block">
+            <span class="contact-label">Email</span>
+            <a class="contact-email" href="mailto:tome.filme@gmail.com">tome.filme@gmail.com</a>
+          </div>
+
+          <div class="contact-block">
+            <span class="contact-label">Instagram</span>
+            <span class="contact-value">@tomefilmes</span>
+          </div>
+
+          <div class="contact-block">
+            <span class="contact-label">Localização</span>
+            <span class="contact-value">São Paulo · Brasil</span>
+          </div>
         </div>
       </div>
     </div>
@@ -20,32 +41,96 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  .contato-page {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center;
-    padding-top: clamp(100px, 16vw, 180px);
-    padding-bottom: clamp(72px, 14vw, 168px);
+  .contact-page {
+    padding-block: clamp(72px, 11vw, 150px) clamp(92px, 13vw, 190px);
+    background: var(--paper-muted);
   }
-  .contato-page h1 {
-    font-family: var(--serif); font-weight: 400;
-    font-size: clamp(34px, 6vw, 64px); margin-top: 14px;
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(45px, 9vw, 130px);
+    align-items: end;
+    margin-top: clamp(40px, 6vw, 64px);
   }
-  .contato__sub { color: var(--fg-dim); margin-top: 16px; font-size: 16px; }
-  .contato__links {
-    margin-top: clamp(40px, 6vw, 56px);
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
+
+  .contact-page h1 {
+    font-family: var(--serif);
+    font-size: clamp(68px, 9vw, 126px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
   }
-  .contato__email {
-    font-family: var(--serif); font-style: italic; font-size: clamp(22px, 3vw, 30px);
-    border-bottom: 1px solid var(--line-strong); padding-bottom: 4px;
-    transition: border-color 300ms var(--ease), color 300ms var(--ease);
+
+  .contact-detail {
+    padding-bottom: 8px;
   }
-  .contato__email:hover, .contato__email:focus-visible { color: var(--accent); border-color: var(--accent); }
-  .contato__meta {
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim);
-    display: flex; gap: 20px; margin-top: 8px;
+
+  .contact-intro {
+    max-width: 420px;
+    margin-bottom: 42px;
+    color: #55544e;
+    font-size: 16px;
+    line-height: 1.8;
   }
-  .contato__meta a { transition: color 300ms var(--ease); }
-  .contato__meta a:hover, .contato__meta a:focus-visible { color: var(--fg); }
+
+  .contact-block {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-block:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: clamp(21px, 2.4vw, 31px);
+    letter-spacing: -0.035em;
+    border-bottom: 1px solid rgba(17, 17, 16, 0.35);
+    transition: border-color 0.2s ease;
+  }
+
+  .contact-email:hover,
+  .contact-email:focus-visible {
+    border-color: var(--brass);
+  }
+
+  .contact-value {
+    color: #55544e;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 760px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .contact-page h1 {
+      font-size: clamp(68px, 17vw, 100px);
+    }
+
+    .contact-intro {
+      margin-bottom: 32px;
+    }
+
+    .contact-detail {
+      padding-bottom: 0;
+    }
+  }
 </style>

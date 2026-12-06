@@ -1,0 +1,207 @@
+---
+import Logo from './Logo.astro';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.replace(base, '/');
+
+const links = [
+  { label: 'Cinema', href: `${base}cinema/`, match: '/cinema' },
+  { label: 'Sobre', href: `${base}sobre/`, match: '/sobre' },
+  { label: 'Contato', href: `${base}contato/`, match: '/contato' },
+];
+
+const isActive = (match: string) => path === match || path.startsWith(`${match}/`);
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={base} aria-label="Tomé Filmes — início">
+      <Logo />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <details class="mobile-nav" id="mobile-nav">
+      <summary aria-label="Abrir navegação">Menu</summary>
+      <nav class="mobile-nav__links" aria-label="Navegação mobile">
+        {
+          links.map((link) => (
+            <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    color: var(--white);
+    background: var(--ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .header-inner {
+    min-height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: inline-flex;
+    min-width: 126px;
+    color: var(--white);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+  }
+
+  .desktop-nav a,
+  .mobile-nav summary {
+    position: relative;
+    color: rgba(247, 246, 241, 0.78);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    transition: color 0.25s var(--ease);
+  }
+
+  .desktop-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    left: 0;
+    height: 1px;
+    background: var(--brass);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a[aria-current='page'] {
+    color: var(--white);
+  }
+
+  .desktop-nav a:hover::after,
+  .desktop-nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 680px) {
+    .header-inner {
+      min-height: 74px;
+      gap: 20px;
+    }
+
+    .brand {
+      min-width: 108px;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: block;
+      position: relative;
+    }
+
+    .mobile-nav summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 0 12px 12px;
+    }
+
+    .mobile-nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-nav summary::after {
+      content: '+';
+      margin-left: 12px;
+      color: var(--brass);
+      font-size: 15px;
+    }
+
+    .mobile-nav[open] summary::after {
+      content: '−';
+    }
+
+    .mobile-nav__links {
+      position: absolute;
+      top: calc(100% + 18px);
+      right: 0;
+      z-index: 30;
+      display: flex;
+      min-width: 190px;
+      flex-direction: column;
+      padding: 10px 18px;
+      background: var(--ink-soft);
+      border: 1px solid var(--line-light);
+    }
+
+    .mobile-nav__links a {
+      padding: 14px 0;
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .mobile-nav__links a[aria-current='page'] {
+      color: var(--brass);
+    }
+
+    .mobile-nav__links a + a {
+      border-top: 1px solid var(--line-light);
+    }
+  }
+</style>
+
+<script>
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (mobileNav) {
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileNav.removeAttribute('open'));
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (mobileNav.hasAttribute('open') && !mobileNav.contains(target)) {
+        mobileNav.removeAttribute('open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNav.hasAttribute('open')) {
+        mobileNav.removeAttribute('open');
+        mobileNav.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

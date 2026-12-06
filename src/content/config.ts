@@ -1,20 +1,20 @@
 import { defineCollection, z } from 'astro:content';
 
-const trabalhos = defineCollection({
+const cinema = defineCollection({
   type: 'content',
   schema: z.object({
+    number: z.string().regex(/^\d{2}$/),
     title: z.string(),
-    year: z.string(),
-    type: z.string(),
-    tag: z.string().optional(),
+    subtitle: z.string().optional(),
+    kind: z.string(),
+    genre: z.string().optional(),
+    status: z.enum(['em-desenvolvimento', 'realizado']),
+    year: z.string().optional(),
     description: z.string(),
-    director: z.string().optional(),
-    screenwriter: z.string().optional(),
-    producer: z.string().optional(),
-    artist: z.string().optional(),
-    status: z.enum(['realizado', 'em_desenvolvimento']).default('realizado'),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     link: z.string().url().optional(),
   }),
 });
 
-export const collections = { trabalhos };
+export const collections = { cinema };

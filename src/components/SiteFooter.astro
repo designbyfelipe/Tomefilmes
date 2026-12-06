@@ -1,0 +1,128 @@
+---
+import Logo from './Logo.astro';
+
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+
+const links = [
+  { label: 'Cinema', href: `${base}cinema/` },
+  { label: 'Sobre', href: `${base}sobre/` },
+  { label: 'Contato', href: `${base}contato/` },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <a class="footer-brand" href={base} aria-label="Tomé Filmes — voltar ao início">
+        <Logo size="sm" />
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+
+      <div class="footer-contact">
+        <a href="mailto:tome.filme@gmail.com">tome.filme@gmail.com</a>
+        <span>Instagram · @tomefilmes</span>
+        <span>São Paulo · Brasil</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-note">© {year} Tomé Filmes</span>
+      <span class="footer-note">Produtora independente de cinema</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 40px;
+    padding-block: 54px 48px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    justify-content: flex-start;
+    color: var(--white);
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .footer-nav a,
+  .footer-contact a,
+  .footer-contact span {
+    color: #bcbab2;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .footer-nav a:hover,
+  .footer-contact a:hover {
+    color: var(--white);
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 20px 24px;
+    color: #85837c;
+  }
+
+  .footer-note {
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 680px) {
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 20px;
+      padding-block: 42px 36px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-nav {
+      gap: 18px;
+      flex-direction: column;
+    }
+
+    .footer-contact {
+      gap: 13px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>

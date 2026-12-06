@@ -1,0 +1,43 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  tone?: 'dark' | 'light';
+}
+
+const { index, label, tone = 'dark' } = Astro.props;
+---
+
+<span class:list={['section-marker', `section-marker--${tone}`]}>
+  <span class="section-index">{index}</span>
+  <span class="eyebrow">{label}</span>
+</span>
+
+<style>
+  .section-marker {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--muted);
+  }
+
+  .section-index {
+    color: var(--brass-ink);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+  }
+
+  .section-marker--light {
+    color: #aaa89f;
+  }
+
+  .section-marker--light .eyebrow {
+    color: #aaa89f;
+  }
+
+  .section-marker--light .section-index {
+    color: var(--brass);
+  }
+</style>

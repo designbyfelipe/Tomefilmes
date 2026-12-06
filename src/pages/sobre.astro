@@ -1,100 +1,235 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionMarker from '../components/SectionMarker.astro';
 ---
 
-<Base title="Sobre — Tomé Filmes">
-  <section class="sobre-page">
+<Base
+  title="Sobre — Tomé Filmes"
+  description="Conheça a Tomé Filmes, sua história e os realizadores Angelo Davi e Aline Davi."
+>
+  <section class="about-page">
     <div class="wrap">
-      <div class="sobre__header reveal">
-        <span class="eyebrow">Sobre</span>
-        <h1>Angelo Szamszoryk Fierro Davi</h1>
-        <p class="sobre__role">Diretor · Roteirista · Produtor</p>
+      <header class="about-header">
+        <span class="eyebrow about-header__eyebrow">Sobre</span>
+        <div class="about-header__grid">
+          <h1>Tomé Filmes</h1>
+          <div class="about-header__aside">
+            <p class="about-subtitle">Uma produtora independente brasileira.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="about-body">
+        <div class="about-body__label">
+          <SectionMarker index="01" label="A produtora" />
+        </div>
+
+        <div class="about-body__text">
+          <p>
+            A Tomé Filmes é uma produtora independente brasileira, cujo desenvolvimento começou em
+            2019 e cuja fundação aconteceu em 2023, por Angelo Davi. Sediada em São Paulo, dedica-se
+            ao desenvolvimento e à realização de filmes, com atenção especial ao cinema de ficção, ao
+            documentário e a projetos de longa-metragem.
+          </p>
+          <p>
+            Sua atuação reúne roteiro, direção e produção, construindo parcerias com realizadores e
+            profissionais do audiovisual para desenvolver, produzir e fazer circular filmes em
+            diferentes territórios e janelas de exibição.
+          </p>
+          <p>
+            A Tomé acredita no cinema como território de criação, investigação e encontro. Seu
+            interesse está em histórias e formas cinematográficas capazes de provocar deslocamentos,
+            ampliar percepções e estabelecer relações duradouras com quem assiste.
+          </p>
+        </div>
       </div>
 
-      <div class="sobre__grid">
-        <div class="sobre__bio reveal">
-          <p>O cinema entrou na vida de Angelo antes de se tornar uma profissão.</p>
-          <p>Sua mãe trabalhava como montadora de documentários, e sua família também teve relações profissionais com laboratório, fotografia e cinema.</p>
-          <p>Na adolescência, começou a realizar vídeos com uma câmera VHS. Vieram depois o roteiro, a produção, a direção, a pós-produção, estudos de cinema e experiências em diferentes frentes do audiovisual.</p>
-          <p>Angelo começou pelo roteiro, mas sempre buscou a direção.</p>
-          <p>Hoje, sua prática reúne direção, roteiro, produção, pesquisa cinematográfica e teologia.</p>
-        </div>
-
-        <div class="sobre__areas">
-          <div class="sobre__area reveal">
-            <h2>Cinema</h2>
-            <ul>
-              <li>Direção</li>
-              <li>Roteiro</li>
-              <li>Produção</li>
-              <li>Montagem</li>
-              <li>VFX</li>
-              <li>Composição / finalização</li>
-              <li>Pesquisa cinematográfica</li>
-            </ul>
+      <div class="profiles">
+        <article class="profile" aria-labelledby="angelo-davi">
+          <div class="profile__head">
+            <h2 id="angelo-davi">Angelo Davi</h2>
+            <p class="profile__role">Direção · Roteiro · Produção</p>
           </div>
 
-          <div class="sobre__area reveal reveal-delay-1">
-            <h2>Pesquisa</h2>
-            <p>Sua pesquisa atravessa cinema moderno e contemporâneo, narrativa, estética, direção, roteiro, teoria cinematográfica, distribuição, cinema arthouse, som, edição, VFX e produção.</p>
-            <p>Também pesquisa os efeitos das novas tecnologias e da inteligência artificial sobre a realização audiovisual.</p>
+          <div class="profile__bio">
+            <p>
+              O cinema entrou cedo na vida de Angelo Davi. Sua mãe foi montadora de documentários, e
+              sua família também reúne profissionais ligados a laboratório cinematográfico, direção
+              de fotografia e som.
+            </p>
+            <p>
+              Na adolescência, realizou vídeos em VHS no ABC Paulista. Depois de seus estudos em São
+              Paulo, aprofundou sua formação em Cinema e Vídeo e integrou a Corja Filmes, onde
+              desenvolveu trabalhos em diferentes frentes da realização audiovisual, assinando também
+              como Angelo Szamszoryk.
+            </p>
+            <p>
+              Sua trajetória atravessa roteiro, direção, produção, montagem e pós-produção. Há mais de
+              vinte anos pesquisa e atua no audiovisual, com experiências também em educação,
+              palestras e formação.
+            </p>
+            <p>
+              Hoje, concentra sua prática no desenvolvimento, roteiro e direção de filmes,
+              especialmente projetos de longa-metragem na Tomé Filmes. Também é pesquisador e
+              teólogo, mestrando em Teologia.
+            </p>
+          </div>
+        </article>
+
+        <article class="profile" aria-labelledby="aline-davi">
+          <div class="profile__head">
+            <h2 id="aline-davi">Aline Davi</h2>
+            <p class="profile__role">Produção · Gestão Cultural</p>
           </div>
 
-          <div class="sobre__area reveal reveal-delay-2">
-            <h2>Teologia</h2>
-            <p>A formação teológica de Angelo participa da maneira como ele pensa narrativa, cultura, condição humana e criação artística.</p>
-            <p>Essa dimensão não transforma a Tomé em uma produtora de gênero religioso.</p>
-            <p>A Tomé pretende desenvolver filmes de diferentes naturezas, inclusive obras não religiosas, a partir de uma visão de mundo em que cinema e fé não precisam ser campos separados.</p>
+          <div class="profile__bio">
+            <p>
+              Aline Davi atua na produção cinematográfica e cultural. Sua trajetória começou na
+              realização de filmes ao lado de Angelo e se desenvolveu a partir de sua formação em
+              Cinema e Vídeo em Santo André e de experiências em diferentes produções, incluindo
+              trabalhos ligados à Corja Filmes.
+            </p>
+            <p>
+              Na Tomé Filmes, participa da produção de projetos cinematográficos, entre eles o
+              videoclipe Expurgo e o desenvolvimento de Em Potencial. Sua experiência também abrange
+              produção de eventos, shows, turnês e iniciativas culturais.
+            </p>
+            <p>
+              Sua atuação reúne produção, gestão e auditoria, além de formação e pesquisa em
+              Teologia.
+            </p>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .sobre-page {
-    padding-top: clamp(120px, 18vw, 200px);
-    padding-bottom: clamp(72px, 14vw, 168px);
-  }
-  .sobre__header h1 {
-    font-family: var(--serif); font-weight: 400;
-    font-size: clamp(32px, 4.5vw, 52px); line-height: 1.15; margin-top: 14px;
-  }
-  .sobre__role {
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--fg-dim); margin-top: 16px;
+  .about-page {
+    padding-block: clamp(64px, 9vw, 118px) var(--space-section);
+    background: var(--paper);
   }
 
-  .sobre__grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px);
-    margin-top: clamp(48px, 7vw, 84px); align-items: start;
+  .about-header {
+    padding-bottom: clamp(48px, 7vw, 84px);
+    border-bottom: 1px solid var(--line);
   }
-  .sobre__bio p {
-    font-size: 16px; color: var(--fg-dim); line-height: 1.9; max-width: 48ch; margin-bottom: 18px;
-  }
-  .sobre__bio p:last-child { margin-bottom: 0; }
 
-  .sobre__area {
-    padding-block: clamp(24px, 3vw, 32px);
+  .about-header__eyebrow {
+    color: var(--muted);
+  }
+
+  .about-header__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 7vw, 100px);
+    align-items: end;
+    margin-top: clamp(32px, 5vw, 58px);
+  }
+
+  .about-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(64px, 9vw, 120px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+  }
+
+  .about-subtitle {
+    max-width: 420px;
+    padding-bottom: 10px;
+    font-family: var(--serif);
+    font-size: clamp(21px, 2.4vw, 28px);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .about-body {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(32px, 7vw, 100px);
+    margin-top: clamp(56px, 8vw, 96px);
+  }
+
+  .about-body__text {
+    max-width: 640px;
+  }
+
+  .about-body__text p {
+    margin-bottom: 22px;
+    color: #55544e;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .about-body__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .profiles {
+    margin-top: clamp(72px, 10vw, 140px);
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 7vw, 100px);
+    padding-block: clamp(40px, 5vw, 58px);
     border-top: 1px solid var(--line);
   }
-  .sobre__area:last-child { border-bottom: 1px solid var(--line); }
-  .sobre__area h2 {
-    font-family: var(--serif); font-weight: 400;
-    font-size: clamp(22px, 3vw, 30px); margin-bottom: 16px;
-  }
-  .sobre__area p {
-    font-size: 15px; color: var(--fg-dim); line-height: 1.85; max-width: 48ch; margin-bottom: 12px;
-  }
-  .sobre__area p:last-child { margin-bottom: 0; }
-  .sobre__area ul {
-    list-style: none;
-    font-size: 15px; color: var(--fg-dim); line-height: 2;
-  }
-  .sobre__area ul li { max-width: 48ch; }
 
-  @media (max-width: 860px) {
-    .sobre__grid { grid-template-columns: 1fr; }
+  .profile:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .profile h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .profile__role {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .profile__bio p {
+    max-width: 58ch;
+    margin-bottom: 18px;
+    color: #55544e;
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  .profile__bio p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 760px) {
+    .about-header__grid,
+    .about-body,
+    .profile {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .about-header h1 {
+      font-size: clamp(56px, 15vw, 82px);
+    }
+
+    .about-subtitle {
+      padding-bottom: 0;
+    }
+
+    .profile__bio p {
+      font-size: 15px;
+    }
   }
 </style>

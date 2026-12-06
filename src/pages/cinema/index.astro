@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectGroup from '../../components/ProjectGroup.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('cinema')).sort(
+  (a, b) => Number(b.data.number) - Number(a.data.number),
+);
+const emDesenvolvimento = projects.filter((p) => p.data.status === 'em-desenvolvimento');
+const realizados = projects.filter((p) => p.data.status === 'realizado');
+---
+
+<Base
+  title="Cinema — Tomé Filmes"
+  description="Conheça os filmes realizados e os projetos em desenvolvimento da Tomé Filmes."
+>
+  <PageIntro
+    eyebrow="Tomé Filmes"
+    title="Cinema"
+    subtitle="Filmes realizados e projetos em construção"
+  >
+    <p>
+      A Tomé desenvolve e realiza projetos de ficção, documentário e outros formatos audiovisuais.
+      Seu catálogo reúne filmes concluídos e projetos que seguem em desenvolvimento.
+    </p>
+  </PageIntro>
+
+  <section class="catalogue" aria-label="Catálogo de filmes e projetos">
+    <div class="wrap">
+      <ProjectGroup
+        label="Em desenvolvimento"
+        count={`${String(emDesenvolvimento.length).padStart(2, '0')} projetos`}
+        id="em-desenvolvimento"
+        headingLevel="h2"
+      >
+        {emDesenvolvimento.map((project) => <ProjectRow project={project} />)}
+      </ProjectGroup>
+
+      <ProjectGroup
+        label="Filmes realizados"
+        count={`${String(realizados.length).padStart(2, '0')} filmes`}
+        id="filmes-realizados"
+        headingLevel="h2"
+      >
+        {realizados.map((project) => <ProjectRow project={project} />)}
+      </ProjectGroup>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catalogue {
+    padding-block: clamp(64px, 9vw, 112px) var(--space-section);
+    background: var(--paper-bright);
+  }
+</style>

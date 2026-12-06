@@ -1,21 +1,82 @@
 ---
 ---
-<div class="hero__frame" aria-hidden="true"><i></i></div>
+<div class="frame-marks" aria-hidden="true">
+  <span class="frame-mark frame-mark--tl"></span>
+  <span class="frame-mark frame-mark--tr"></span>
+  <span class="frame-mark frame-mark--bl"></span>
+  <span class="frame-mark frame-mark--br"></span>
+</div>
 
 <style>
-  .hero__frame {
+  .frame-mark {
     position: absolute;
-    top: clamp(72px, 12vh, 120px); bottom: clamp(72px, 12vh, 120px);
-    left: var(--gutter); right: var(--gutter);
+    width: 25px;
+    height: 25px;
     pointer-events: none;
   }
-  .hero__frame::before, .hero__frame::after,
-  .hero__frame i::before, .hero__frame i::after {
-    content: ''; position: absolute; width: 22px; height: 22px;
-    border-color: var(--line-strong); border-style: solid; border-width: 0;
+
+  .frame-mark::before,
+  .frame-mark::after {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.42);
+    content: '';
   }
-  .hero__frame::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
-  .hero__frame::after { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
-  .hero__frame i::before { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
-  .hero__frame i::after { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .frame-mark::before {
+    width: 25px;
+    height: 1px;
+  }
+
+  .frame-mark::after {
+    width: 1px;
+    height: 25px;
+  }
+
+  .frame-mark--tl {
+    top: 42px;
+    left: 0;
+  }
+
+  .frame-mark--tr {
+    top: 42px;
+    right: 0;
+    transform: rotate(90deg);
+  }
+
+  .frame-mark--bl {
+    bottom: 34px;
+    left: 0;
+    transform: rotate(-90deg);
+  }
+
+  .frame-mark--br {
+    right: 0;
+    bottom: 34px;
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 680px) {
+    .frame-mark {
+      width: 18px;
+      height: 18px;
+    }
+
+    .frame-mark::before {
+      width: 18px;
+    }
+
+    .frame-mark::after {
+      height: 18px;
+    }
+
+    .frame-mark--tl,
+    .frame-mark--tr {
+      top: 25px;
+    }
+
+    .frame-mark--bl,
+    .frame-mark--br {
+      bottom: 16px;
+    }
+  }
 </style>

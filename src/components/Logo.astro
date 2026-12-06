@@ -1,0 +1,53 @@
+---
+interface Props {
+  size?: 'md' | 'sm';
+  class?: string;
+}
+
+const { size = 'md', class: className = '' } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${size}`, className]} aria-hidden="true">
+  <span class="logo__name">Tomé</span>
+  <span class="logo__descriptor">Filmes</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    color: inherit;
+  }
+
+  .logo__name {
+    font-family: var(--sans);
+    font-size: 27px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .logo__descriptor {
+    margin-top: 8px;
+    padding-left: 0.63em;
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0.73em;
+    text-transform: uppercase;
+  }
+
+  .logo--sm .logo__name {
+    font-size: 22px;
+  }
+
+  .logo--sm .logo__descriptor {
+    margin-top: 6px;
+    padding-left: 0.45em;
+    font-size: 7px;
+  }
+</style>

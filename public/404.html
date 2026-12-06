@@ -1,60 +1,135 @@
----
----
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0c0a" />
-  <title>404 — Tomé Filmes</title>
-  <style>
-    :root {
-      --bg: #0d0c0a;
-      --fg: #ede8de;
-      --fg-dim: #8d887c;
-      --fg-faint: #5c584f;
-      --line: rgba(237,232,222,0.10);
-      --line-strong: rgba(237,232,222,0.22);
-      --accent: #a9835a;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --serif: 'Fraunces', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'Space Mono', 'SF Mono', monospace;
-      --gutter: clamp(20px, 5vw, 64px);
-      --wide: min(92vw, 1240px);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { background: var(--bg); }
-    body {
-      background: var(--bg); color: var(--fg); font-family: var(--sans);
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: var(--gutter);
-    }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: var(--wide); margin-inline: auto; }
-    .eyebrow {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--fg-dim);
-    }
-    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 10vw, 120px); margin-top: 14px; }
-    p { color: var(--fg-dim); margin-top: 20px; font-size: 16px; }
-    .btn {
-      display: inline-block; margin-top: 40px;
-      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 14px 28px; border: 1px solid var(--line-strong);
-      transition: border-color 350ms var(--ease), color 350ms var(--ease);
-    }
-    .btn:hover, .btn:focus-visible { border-color: var(--accent); color: var(--accent); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <span class="eyebrow">404</span>
-    <h1>Página não encontrada</h1>
-    <p>O que você procura não existe aqui.</p>
-    <a href="/" class="btn">Voltar para a Home</a>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111110" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada — Tomé Filmes</title>
+    <style>
+      :root {
+        --ink: #111110;
+        --white: #f7f6f1;
+        --muted-light: #a8a69e;
+        --brass: #a88b5b;
+        --serif: 'Iowan Old Style', 'Baskerville', 'Palatino Linotype', Georgia, serif;
+        --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --gutter: clamp(22px, 5.1vw, 76px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        background: var(--ink);
+        color: var(--white);
+        font-family: var(--sans);
+      }
+
+      .wrap {
+        width: min(100% - (var(--gutter) * 2), 1380px);
+        margin-inline: auto;
+        padding-block: 96px;
+      }
+
+      .brand {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 72px;
+        color: var(--white);
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .brand__name {
+        font-size: 27px;
+        font-weight: 300;
+        letter-spacing: 0.22em;
+        padding-left: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .brand__descriptor {
+        margin-top: 8px;
+        padding-left: 0.63em;
+        font-size: 8px;
+        letter-spacing: 0.73em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted-light);
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: 26px 0 0;
+        font-family: var(--serif);
+        font-size: clamp(48px, 8vw, 104px);
+        font-weight: 400;
+        line-height: 0.95;
+        letter-spacing: -0.055em;
+      }
+
+      p {
+        margin: 28px 0 0;
+        color: #c7c5bd;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .link {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 44px;
+        padding-block: 8px;
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .link span:last-child {
+        color: var(--brass);
+        font-size: 17px;
+        line-height: 1;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="brand" href="/Tomefilmes/" aria-label="Tomé Filmes — início">
+        <span class="brand__name">Tomé</span>
+        <span class="brand__descriptor">Filmes</span>
+      </a>
+
+      <span class="eyebrow">404</span>
+      <h1>Página não encontrada</h1>
+      <p>O que você procura não existe aqui.</p>
+      <a class="link" href="/Tomefilmes/">
+        <span>Voltar para a Home</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </body>
 </html>

@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://designbyfelipe.github.io/Tomefilmes/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://designbyfelipe.github.io/Tomefilmes/trabalhos/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://designbyfelipe.github.io/Tomefilmes/trabalhos/sou-quem-quero/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://designbyfelipe.github.io/Tomefilmes/trabalhos/expurgo/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://designbyfelipe.github.io/Tomefilmes/trabalhos/em-potencial/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://designbyfelipe.github.io/Tomefilmes/metodo/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://designbyfelipe.github.io/Tomefilmes/cinema/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://designbyfelipe.github.io/Tomefilmes/sobre/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://designbyfelipe.github.io/Tomefilmes/contato/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

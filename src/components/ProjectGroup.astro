@@ -1,0 +1,65 @@
+---
+interface Props {
+  label: string;
+  count: string;
+  id: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { label, count, id, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<div class="project-group" aria-labelledby={id}>
+  <div class="project-group-header">
+    <Heading class="project-group-label" id={id}>{label}</Heading>
+    <span class="project-group-count">{count}</span>
+  </div>
+
+  <slot />
+</div>
+
+<style>
+  .project-group {
+    margin-top: 62px;
+  }
+
+  .project-group:first-of-type {
+    margin-top: 0;
+  }
+
+  .project-group-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 10px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-group-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .project-group-count {
+    color: var(--brass-ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+  }
+
+  @media (max-width: 680px) {
+    .project-group {
+      margin-top: 46px;
+    }
+
+    .project-group-header {
+      margin-bottom: 0;
+    }
+  }
+</style>
